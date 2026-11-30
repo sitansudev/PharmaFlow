@@ -1,7 +1,5 @@
 /** @type {import("next").NextConfig} */
 const nextConfig = {
-  distDir: ".next-new",
-
   output: "standalone",
 
   allowedDevOrigins: [
