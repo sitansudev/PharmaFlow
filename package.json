@@ -1,5 +1,6 @@
 {
   "name": "pharmaflow",
+  "type": "module",
   "private": true,
   "packageManager": "pnpm@11.13.1",
   "scripts": {
