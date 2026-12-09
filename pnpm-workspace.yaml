@@ -1,6 +1,7 @@
 packages:
   - "apps/*"
   - "packages/*"
+nodeLinker: hoisted
 allowBuilds:
   '@prisma/client': true
   '@prisma/engines': true
