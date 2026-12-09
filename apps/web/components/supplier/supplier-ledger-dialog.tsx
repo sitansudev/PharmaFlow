@@ -55,7 +55,7 @@ export function SupplierLedgerDialog({
         Ledger
       </DialogTrigger>
 
-      <DialogContent className="!w-[95vw] !max-w-[1200px]">
+      <DialogContent className="!w-[95vw] !max-w-[1200px] max-h-[90dvh] overflow-y-auto overscroll-contain">
         <DialogHeader>
           <DialogTitle>
             {supplier.name} — Supplier Ledger
