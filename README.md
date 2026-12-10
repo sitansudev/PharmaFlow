@@ -23,6 +23,15 @@ desktop application.
 - Automated backend testing
 - GitHub Actions continuous integration
 
+## Local database credentials
+
+The Docker database requires `POSTGRES_PASSWORD` to be set in your private
+environment before running Docker Compose. Set `DATABASE_URL` to the matching
+local connection string when starting the backend; the legacy Windows startup
+script also requires it. Keep these values out of Git and use a unique password.
+For an existing PostgreSQL volume, changing the environment variable does not
+change the database password; update the PostgreSQL account password separately.
+
 ## Tech Stack
 
 ### Frontend
