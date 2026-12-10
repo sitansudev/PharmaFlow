@@ -1,5 +1,9 @@
 ﻿$ErrorActionPreference = "Stop"
 
+if ([string]::IsNullOrWhiteSpace($env:DATABASE_URL)) {
+    throw "Set DATABASE_URL to your local PostgreSQL connection string before starting PharmaFlow."
+}
+
 $ProjectRoot = "C:\PharmaFlow"
 
 $PostgresBin = "$ProjectRoot\runtime\pgsql\bin"
@@ -93,8 +97,6 @@ else {
 # ------------------------------------------------------------
 # Backend
 # ------------------------------------------------------------
-
-$env:DATABASE_URL = "postgresql://postgres:sitansu123@127.0.0.1:5432/pharmaflow"
 
 Remove-Item Env:PORT -ErrorAction SilentlyContinue
 
