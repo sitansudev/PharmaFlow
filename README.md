@@ -31,15 +31,41 @@ The hosted application currently permits registration. Accounts use the same pha
 ## Project structure
 
 ```text
-apps/web/          Next.js web application
-apps/backend/      Express API, Prisma schema and migrations
-apps/docs/         Documentation application
-packages/          Shared UI and configuration packages
-desktop/           Electron application and Windows packaging
-docker/            Local PostgreSQL Compose configuration
-tools/             Legacy Windows startup and backup scripts
-launcher/          Windows launcher files
-vercel.json        Vercel web and API service configuration
+PharmaFlow/
+├── apps/
+│   ├── backend/                 # Express API
+│   │   ├── prisma/              # Database schema and migrations
+│   │   └── src/
+│   │       ├── config/          # Environment and API configuration
+│   │       ├── database/        # Prisma client
+│   │       ├── modules/         # Authentication and pharmacy features
+│   │       └── shared/          # Shared middleware and utilities
+│   ├── web/                     # Next.js web application
+│   │   ├── app/                 # Pages and layouts
+│   │   ├── components/          # User interface components
+│   │   ├── context/             # Application state providers
+│   │   ├── hooks/               # React hooks
+│   │   ├── lib/                 # API client, validation and utilities
+│   │   ├── services/            # API requests
+│   │   └── types/               # Frontend types
+│   └── docs/                    # Documentation application
+├── packages/
+│   ├── ui/                      # Shared UI package
+│   ├── eslint-config/           # Shared ESLint configuration
+│   └── typescript-config/       # Shared TypeScript configuration
+├── desktop/                     # Electron application and packaging
+│   ├── scripts/                 # Desktop build scripts
+│   └── vendor/                  # Portable PostgreSQL runtime instructions
+├── docker/                      # Local PostgreSQL configuration
+├── tools/                       # Windows startup and backup scripts
+├── launcher/                    # Windows launcher files
+├── app/                         # Earlier application copies
+├── web-deploy/                  # Earlier web application copy
+├── .github/workflows/           # GitHub Actions workflows
+├── pnpm-workspace.yaml          # Workspace packages and dependency settings
+├── turbo.json                   # Turborepo tasks
+├── vercel.json                  # Web and API deployment configuration
+└── package.json                 # Root scripts and package manager
 ```
 
 The repository also contains older application copies under `app/` and `web-deploy/`. The Vercel configuration uses `apps/web` and `apps/backend`.
